@@ -1,0 +1,37 @@
+{
+  "name": "webtrees-fan-chart-oaks",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "license": "GPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PeWu/webtrees-fan-chart-oaks.git"
+  },
+  "scripts": {
+    "dev": "oaks dev",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "oaks pack --entry src/index.ts --out dist/plugin.js --manifest manifest.json --manifest-out dist/manifest.json",
+    "validate": "oaks validate --manifest dist/manifest.json",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "@oaksjs/plugin": "^0.1.10",
+    "d3-hierarchy": "^3.1.2",
+    "d3-scale": "^4.0.2",
+    "d3-selection": "^3.0.0",
+    "d3-shape": "^3.2.0",
+    "d3-timer": "^3.0.1",
+    "d3-transition": "^3.0.1",
+    "d3-zoom": "^3.0.0"
+  },
+  "devDependencies": {
+    "@oaksjs/devtools": "^0.3.5",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}

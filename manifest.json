@@ -1,0 +1,24 @@
+{
+  "id": "webtrees-fan-chart-oaks",
+  "title": "Webtrees Fan Chart",
+  "description": "Interactive ancestor and descendant fan chart ported from magicsunday/webtrees-fan-chart: 180°–360° sweep, 2–10 generations, optional partner and children sector, marriage date rings, family branch colors, circular portraits, places, and SVG, PNG, and print exports.",
+  "author": "Przemek Wiech (ported from Rico Sonntag / magicsunday/webtrees-fan-chart)",
+  "homepageUrl": "https://github.com/PeWu/webtrees-fan-chart-oaks",
+  "protocolVersion": "1",
+  "networkAccess": [],
+  "supportedFormats": ["hub"],
+  "capabilities": {
+    "queries": ["getAncestors", "getDescendants", "getPeople"],
+    "requiresCompleteDataset": false
+  },
+  "locales": {
+    "pl": {
+      "title": "Wachlarz Webtrees",
+      "description": "Interaktywny wykres wachlarzowy przodków i potomków przeniesiony z magicsunday/webtrees-fan-chart: kąt 180°–360°, 2–10 pokoleń, sektor partnerów i dzieci, pierścienie dat ślubów, kolory linii rodzinnych, portrety, miejsca oraz eksport do SVG, PNG i druku."
+    },
+    "de": {
+      "title": "Webtrees Fächerdiagramm",
+      "description": "Interaktives Ahnen- und Nachkommen-Fächerdiagramm portiert von magicsunday/webtrees-fan-chart: 180°–360° Öffnungswinkel, 2–10 Generationen, Partner- und Kinder-Sektor, Heiratsdaten-Ringe, Familienfarben, Porträts, Orte sowie SVG-, PNG- und Druck-Export."
+    }
+  }
+}

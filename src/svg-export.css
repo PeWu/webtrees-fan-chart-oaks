@@ -1,0 +1,108 @@
+.webtrees-fan-chart-container,
+svg {
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+}
+
+svg g.person g.color path {
+  filter: saturate(1.25);
+}
+
+svg g.person g.color path.female {
+  fill: var(--sex-f-bg);
+}
+
+svg g.person g.color path.male {
+  fill: var(--sex-m-bg);
+}
+
+svg g.person g.color path.unknown {
+  fill: var(--sex-u-bg);
+}
+
+svg g.person g.arc path {
+  fill: var(--bs-secondary-bg);
+  stroke: none;
+}
+
+svg g.marriage g.arc path {
+  fill: var(--bs-tertiary-bg);
+  stroke: none;
+}
+
+svg g.marriage.empty g.arc path {
+  fill: var(--bs-secondary-bg);
+}
+
+svg g.person.available g.arc path,
+svg g.marriage.available g.arc path {
+  fill: var(--bs-tertiary-bg);
+}
+
+svg g.separatorGroup line {
+  stroke: var(--chart-separator-stroke);
+  stroke-width: 1px;
+}
+
+svg g.name .wt-chart-box-name-alt {
+  fill: var(--chart-text-muted);
+  font-weight: normal;
+  direction: ltr;
+  unicode-bidi: normal;
+}
+
+svg g.name .date {
+  fill: var(--chart-text-primary);
+  font-size: 85%;
+  font-weight: normal;
+  direction: ltr;
+  unicode-bidi: plaintext;
+}
+
+svg g.name .place {
+  fill: var(--chart-text-secondary);
+  font-weight: normal;
+  font-style: italic;
+  direction: ltr;
+  unicode-bidi: plaintext;
+}
+
+svg g.name .lastName {
+  font-weight: 700;
+}
+
+svg g.person.depth-0 .date {
+  font-size: 14px;
+}
+
+svg .wt-chart-box-name {
+  fill: var(--chart-text-primary);
+}
+
+svg .wt-chart-box-name-alt {
+  fill: var(--chart-text-primary);
+}
+
+svg text.nickname {
+  fill: var(--chart-text-primary);
+  font-style: italic;
+  opacity: 0.85;
+}
+
+svg g.family-colors {
+  --chart-text-primary: rgb(50, 50, 50);
+  --chart-text-secondary: rgb(90, 90, 90);
+  --chart-text-muted: rgb(115, 115, 115);
+  --chart-separator-stroke: rgb(225, 225, 225);
+  --sex-f-bg: rgb(233, 218, 241);
+  --sex-m-bg: rgb(237, 247, 253);
+  --sex-u-bg: rgb(255, 255, 255);
+}
+
+svg g.family-colors g.name .wt-chart-box-name-alt {
+  fill: var(--chart-text-muted);
+}

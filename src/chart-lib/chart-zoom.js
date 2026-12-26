@@ -1,0 +1,94 @@
+/**
+ * This file is part of the package magicsunday/webtrees-chart-lib.
+ *
+ * For the full copyright and license information, please read the
+ * LICENSE file distributed with this source code.
+ */
+
+import { zoom as d3Zoom } from 'd3-zoom';
+
+/**
+ * @import { Selection } from "d3-selection"
+ * @import { ZoomBehavior } from "d3-zoom"
+ */
+
+/**
+ * Minimum allowed zoom scale factor.
+ */
+const MIN_ZOOM = 0.1;
+
+/**
+ * Maximum allowed zoom scale factor.
+ */
+const MAX_ZOOM = 20.0;
+
+/**
+ * Configures a D3 zoom behavior for the fan chart's visual group. Zoom is
+ * restricted to Ctrl+wheel and two-finger pinch gestures so normal scrolling is
+ * not captured. The wheel delta override removes D3's default 10x amplification
+ * for Ctrl+wheel, giving a consistent zoom speed regardless of modifier key.
+ *
+ * @author  Rico Sonntag <mail@ricosonntag.de>
+ * @license https://opensource.org/licenses/GPL-3.0 GNU General Public License v3.0
+ * @link    https://github.com/magicsunday/webtrees-chart-lib/
+ */
+export default class ChartZoom {
+  /**
+   * @param {Selection<any, any, any, any>} parent The D3 selection of the visual group that receives the zoom transform
+   */
+  constructor(parent) {
+    this._zoom = null;
+    this._parent = parent;
+
+    this.init();
+  }
+
+  /**
+   * Creates the D3 zoom behavior with scale limits, a custom wheel-delta
+   * function, and a filter that restricts zoom to Ctrl+wheel and two-finger
+   * touch, then attaches the transform listener to the parent group.
+   *
+   * @private
+   */
+  init() {
+    this._zoom = d3Zoom();
+
+    this._zoom.scaleExtent([MIN_ZOOM, MAX_ZOOM]).on('zoom', (event) => {
+      this._parent.attr('transform', event.transform);
+    });
+
+    // Adjust the wheel delta (see defaultWheelDelta() in zoom.js, which adds
+    // a 10-times offset if ctrlKey is pressed)
+    this._zoom.wheelDelta((event) => {
+      return -event.deltaY * (event.deltaMode === 1 ? 0.05 : event.deltaMode ? 1 : 0.002);
+    });
+
+    // Allow direct wheel zoom (with or without Ctrl) and drag pan inside the OAKS iframe canvas.
+    this._zoom.filter((event) => {
+      if (event.type === 'wheel') {
+        return true;
+      }
+
+      if (event.type === 'dblclick') {
+        return false;
+      }
+
+      if (!event.button && event.type === 'touchstart') {
+        return event.touches.length <= 2;
+      }
+
+      return !event.ctrlKey && !event.button;
+    });
+  }
+
+  /**
+   * Returns the configured d3-zoom behavior, ready to be passed to
+   * selection.call() or zoom.transform().
+   *
+   * @return {ZoomBehavior<any, any>}
+   */
+  get() {
+    // init() runs in the constructor, so the behavior is always set here.
+    return /** @type {ZoomBehavior<any, any>} */ (this._zoom);
+  }
+}
