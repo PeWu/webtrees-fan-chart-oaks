@@ -7,7 +7,7 @@ Offline [OAKS v1](https://github.com/PeWu/oaks) ancestor and descendant fan char
 ## Plugin Manifest
 
 ```text
-https://pewu.github.io/webtrees-fan-chart-oaks/v0.1.1/manifest.json
+https://pewu.github.io/webtrees-fan-chart-oaks/v1.0.0/manifest.json
 ```
 
 ## Features
