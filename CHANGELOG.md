@@ -2,6 +2,12 @@
 
 All notable changes to `webtrees-fan-chart-oaks` are documented in this file.
 
+## [0.1.1] - 2026-12-27
+
+### Added
+
+- Added translations for 12 more languages (Bulgarian, Czech, Spanish, Finnish, French, Hungarian, Italian, Dutch, Portuguese, Russian, Swedish, and Ukrainian), bringing support to 15 languages with automatic regional locale matching.
+
 ## [0.1.0] - 2026-12-26
 
 ### Added
